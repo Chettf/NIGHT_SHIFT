@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assetes/model/外景/ludens.tscn" id="1_lamp"]
+[ext_resource type="Script" path="res://scripts/props/lamp_glow.gd" id="2_glow"]
+
+[node name="StreetLamp" type="Node3D"]
+script = ExtResource("2_glow")
+glow_mesh_names = PackedStringArray("cube15", "cube16")
+glow_color = Color(1, 0.86, 0.42, 1)
+soft_glow_mesh_names = PackedStringArray("cube5")
+soft_glow_energy = 2.0
+glow_energy = 5.0
+add_halo = true
+halo_size = 1.45
+halo_alpha = 0.8
+ensure_glow = true
+add_light = true
+light_color = Color(1, 0.78, 0.42, 1)
+light_energy = 5.0
+light_range = 8.0
+light_height = 3.42
+
+[node name="Model" parent="." instance=ExtResource("1_lamp")]

@@ -1,0 +1,330 @@
+[gd_scene format=3 uid="uid://djj7fpinalfva"]
+
+[ext_resource type="PackedScene" uid="uid://y02m707owv7o" path="res://assetes/model/房子.gltf" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://5bvwdyxvfpvd" path="res://assetes/model/翻译书.gltf" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cvw21c0h8cvw0" path="res://assetes/model/大坩埚.gltf" id="3_h2yge"]
+[ext_resource type="PackedScene" path="res://assetes/model/小物件/bottle.tscn" id="4_7mycd"]
+[ext_resource type="PackedScene" path="res://assetes/model/小物件/bottle_2.tscn" id="5_272bh"]
+[ext_resource type="PackedScene" path="res://assetes/model/小物件/gaosp.tscn" id="6_5vw27"]
+[ext_resource type="PackedScene" path="res://assetes/model/小物件/panz.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://dt2h86k5wex2x" path="res://assetes/model/苹果醋.gltf" id="8_5vw27"]
+[ext_resource type="PackedScene" path="res://assetes/model/祭坛和花坛/pen.tscn" id="8_dg77c"]
+[ext_resource type="PackedScene" path="res://assetes/model/祭坛和花坛/jitai.tscn" id="9_kek77"]
+[ext_resource type="PackedScene" path="res://assetes/model/植物/fanqie.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" path="res://assetes/model/植物/fubu.tscn" id="11_efxa6"]
+[ext_resource type="Script" uid="uid://ie6oxufn16g1" path="res://scripts/shop/camera_rig.gd" id="12_camrig"]
+[ext_resource type="Shader" uid="uid://crbfdgnqaicca" path="res://shaders/outline.gdshader" id="13_outline"]
+[ext_resource type="Shader" uid="uid://bnejkl2leilcs" path="res://shaders/pixelate.gdshader" id="14_pixel"]
+[ext_resource type="Environment" uid="uid://cpoxpb825m0de" path="res://scenes/props/env_night_glow.tres" id="15_1u8w0"]
+[ext_resource type="Script" uid="uid://dgvj47o5fjcg7" path="res://scripts/shop/ingredient_picker.gd" id="15_picker"]
+[ext_resource type="Script" uid="uid://bc2euo6nvjbvf" path="res://scripts/shop/cauldron.gd" id="16_cauldron"]
+[ext_resource type="Script" uid="uid://o7r6pxn8bjjw" path="res://scripts/shop/inventory.gd" id="17_inventory"]
+[ext_resource type="Script" uid="uid://bkli21cbgtegt" path="res://scripts/shop/brew_station.gd" id="18_brew"]
+[ext_resource type="Script" uid="uid://b2rh8es33rqw4" path="res://scripts/ui/hud.gd" id="19_hud"]
+[ext_resource type="Script" uid="uid://0mxpht086tt7" path="res://scripts/shop/customer_queue.gd" id="20_cust"]
+[ext_resource type="PackedScene" path="res://scenes/props/floor_tiler.tscn" id="22_ryguw"]
+[ext_resource type="PackedScene" path="res://assetes/model/外景/mubei.tscn" id="23_d13ii"]
+[ext_resource type="PackedScene" path="res://scenes/props/street_lamp.tscn" id="24_1u8w0"]
+[ext_resource type="Script" uid="uid://c22ulb56hr5v" path="res://scripts/props/translation_book.gd" id="25_book"]
+[ext_resource type="PackedScene" uid="uid://dd6ay846j45j" path="res://scenes/ui/translation_book.tscn" id="26_bookui"]
+[ext_resource type="Script" uid="uid://dykx1xes2ar67" path="res://scripts/shop/serving.gd" id="27_serve"]
+[ext_resource type="Script" uid="uid://dkatse7xtom1v" path="res://scripts/shop/audio.gd" id="28_audio"]
+[ext_resource type="Script" uid="uid://byabnq6g1y3se" path="res://scripts/systems/level_manager.gd" id="29_levels"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+render_priority = 0
+shader = ExtResource("13_outline")
+shader_parameter/outline_color = Color(1, 0.86, 0.4, 1)
+shader_parameter/outline_width = 0.022
+shader_parameter/amount = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pixel"]
+shader = ExtResource("14_pixel")
+shader_parameter/pixel_size = 3.0
+shader_parameter/color_levels = 24.0
+shader_parameter/amount = 1.0
+
+[node name="main" type="Node3D" unique_id=28627830]
+
+[node name="table_item" type="Node3D" parent="." unique_id=524835668]
+transform = Transform3D(0.8183002, 0, -0.5747911, 0, 1, 0, 0.5747911, 0, 0.8183002, -0.8476606, 1.5854381, -3.0980723)
+
+[node name="bottle" parent="table_item" unique_id=758160950 instance=ExtResource("4_7mycd")]
+metadata/selectable = true
+
+[node name="bottle_2" parent="table_item" unique_id=237600576 instance=ExtResource("5_272bh")]
+transform = Transform3D(0.5073879, 0, 0.8617177, 0, 1, 0, -0.8617177, 0, 0.5073879, -0.18514633, 0.0041741133, -0.3827846)
+metadata/selectable = true
+
+[node name="panz" parent="table_item" unique_id=623412535 instance=ExtResource("7_272bh")]
+transform = Transform3D(0.9914107, 0, 0.13078582, 0, 1, 0, -0.13078582, 0, 0.9914107, -0.47064638, 0.0022068024, -0.6422)
+metadata/selectable = true
+
+[node name="gaosp" parent="table_item" unique_id=392612825 instance=ExtResource("6_5vw27")]
+transform = Transform3D(-0.16854608, 0, 1.5810415, 0, 1.59, 0, -1.5810415, 0, -0.16854608, 2.5514417, -0.228019, 6.1101794)
+
+[node name="jitai" parent="table_item" unique_id=712622177 instance=ExtResource("9_kek77")]
+transform = Transform3D(2.1487021, 0, 1.0465074, 0, 2.39, 0, -1.0465074, 0, 2.1487021, 1.4580263, 0.008629441, -1.8384831)
+
+[node name="fanqie" parent="table_item" unique_id=729704048 instance=ExtResource("10_4c57u")]
+transform = Transform3D(0.09011114, 0, 0.99593186, 0, 1, 0, -0.99593186, 0, 0.09011114, -0.040709257, -0.30865908, -1.0366533)
+metadata/ingredient_id = "tomato"
+
+[node name="fanqie2" parent="table_item" unique_id=2107584216 instance=ExtResource("10_4c57u")]
+transform = Transform3D(0.61938846, 0, 0.6734857, 0, 0.915, 0, -0.6734857, 0, 0.61938846, 0.14097428, -0.27989745, -0.7779999)
+metadata/ingredient_id = "tomato"
+
+[node name="fubu" parent="table_item" unique_id=586130936 instance=ExtResource("11_efxa6")]
+transform = Transform3D(-0.3564028, 0, 0.8752153, 0, 0.9449999, 0, -0.8752153, 0, -0.3564028, 1.5199049, 0.7295948, -1.79755)
+metadata/ingredient_id = "vine"
+
+[node name="fubu2" parent="table_item" unique_id=287126299 instance=ExtResource("11_efxa6")]
+transform = Transform3D(0.9755999, 0, -0.21955663, 0, 1, 0, 0.21955663, 0, 0.9755999, 1.5988026, 0.78572714, -2.0434203)
+metadata/ingredient_id = "vine"
+
+[node name="applec" parent="table_item" unique_id=10896843 instance=ExtResource("8_5vw27")]
+transform = Transform3D(0.22441113, 0, -0.34313208, 0, 0.41, 0, 0.34313208, 0, 0.22441113, 0.98831606, 1.2213095, 2.6198287)
+metadata/ingredient_id = "vinegar"
+
+[node name="applec_2" parent="table_item" unique_id=87846296 instance=ExtResource("8_5vw27")]
+transform = Transform3D(0.22441113, 0, -0.34313208, 0, 0.41, 0, 0.34313208, 0, 0.22441113, 0.76648426, 1.2213095, 2.3040185)
+metadata/ingredient_id = "vinegar"
+
+[node name="applec_3" parent="table_item" unique_id=828489794 instance=ExtResource("8_5vw27")]
+transform = Transform3D(0.22441113, 0, -0.34313208, 0, 0.41, 0, 0.34313208, 0, 0.22441113, 0.55634403, 1.2213095, 2.0048525)
+metadata/ingredient_id = "vinegar"
+
+[node name="Ganguo" type="Node3D" parent="." unique_id=1320469643]
+script = ExtResource("16_cauldron")
+label_path = NodePath("../CameraUI/CauldronLabel")
+
+[node name="ganguo" parent="Ganguo" unique_id=45415166 instance=ExtResource("3_h2yge")]
+transform = Transform3D(-1.3080064, 0, -0.8409187, 0, 1.555, 0, 0.8409187, 0, -1.3080064, 2.2539203, 0.09186143, -2.1019025)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Ganguo" unique_id=856877855]
+transform = Transform3D(1, 0, 0, 0, -0.0855039, 0.99633783, 0, -0.99633783, -0.0855039, 2.2476249, 1.2310349, -2.1095967)
+light_color = Color(0.4515317, 0.5895426, 0.216288, 1)
+light_energy = 1.09
+light_indirect_energy = 2.684
+omni_range = 1.071
+omni_attenuation = 0.753
+
+[node name="book" parent="." unique_id=2137981042 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.68482965, 0, 0.5446406, 0, 0.87499994, 0, -0.5446406, 0, 0.68482965, 2.3412747, 1.5068979, 1.5094208)
+script = ExtResource("25_book")
+
+[node name="house_" type="Node3D" parent="." unique_id=96594344]
+
+[node name="house" parent="house_" unique_id=1211224679 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1.405, 0, 0, 0, 1.405, 0, 0, 0, 1.405, -0.00010728836, 0.003098011, -0.0023232698)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="house_" unique_id=668468614]
+transform = Transform3D(1, 0, 0, 0, -0.0855039, 0.99633783, 0, -0.99633783, -0.0855039, 0.001054287, 9.793919, -1.7647717)
+light_color = Color(0.81014067, 0.65479076, 0.53365314, 1)
+light_energy = 4.949
+spot_range = 14.938
+spot_angle = 58.03
+spot_angle_attenuation = 1.319508
+
+[node name="pen" parent="house_" unique_id=1493787502 instance=ExtResource("8_dg77c")]
+transform = Transform3D(3.062, 0, 0, 0, 4.075, 0, 0, 0, 3.008, -1.379976, 0.29678982, -1.8862759)
+
+[node name="Node2" type="Node3D" parent="." unique_id=1331058877]
+
+[node name="Node" type="Node3D" parent="Node2" unique_id=27973910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 0.135, 0)
+script = ExtResource("12_camrig")
+camera_path = NodePath("Camera3D")
+views_path = NodePath("../../Views")
+ui_hint_path = NodePath("../../CameraUI/Hint")
+
+[node name="Camera3D" type="Camera3D" parent="Node2/Node" unique_id=1507356814]
+transform = Transform3D(1, 0, 0, 0, 0.99904823, -0.043619387, 0, 0.043619387, 0.99904823, 0.06004882, 2.5495656, -1.6795033)
+
+[node name="Views" type="Node3D" parent="." unique_id=2048623755]
+
+[node name="Front" type="Node3D" parent="Views" unique_id=527981494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 2.25, -1.4)
+metadata/fov = 56.0
+
+[node name="Focus" type="Node3D" parent="Views/Front" unique_id=2040253617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.9, 3.5)
+
+[node name="Shelf" type="Node3D" parent="Views" unique_id=1420544260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 2.15, -0.9)
+metadata/fov = 52.0
+
+[node name="Focus" type="Node3D" parent="Views/Shelf" unique_id=638665038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0.6, 0)
+
+[node name="Back" type="Node3D" parent="Views" unique_id=1985003152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66361433, 2.15, -1.6)
+metadata/fov = 58.0
+
+[node name="Focus" type="Node3D" parent="Views/Back" unique_id=1273816804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, -0.7, -1.9)
+
+[node name="Cauldron" type="Node3D" parent="Views" unique_id=1114379311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 2.2, -0.4)
+metadata/fov = 55.0
+
+[node name="Focus" type="Node3D" parent="Views/Cauldron" unique_id=293730125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -1.3, -1.7)
+
+[node name="Customers" type="Node3D" parent="." unique_id=954202891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.9, 2.1)
+script = ExtResource("20_cust")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1656558569]
+environment = ExtResource("15_1u8w0")
+
+[node name="CameraUI" type="CanvasLayer" parent="." unique_id=153193360]
+layer = 2
+
+[node name="Hint" type="Label" parent="CameraUI" unique_id=1667684613]
+offset_left = 24.0
+offset_top = 166.0
+offset_right = 360.0
+offset_bottom = 188.0
+theme_override_colors/font_color = Color(0.78, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 13
+text = "A / D  —  switch view"
+
+[node name="HUD" type="Control" parent="CameraUI" unique_id=401289099]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("19_hud")
+
+[node name="TranslationBookUI" parent="CameraUI" unique_id=1638320702 instance=ExtResource("26_bookui")]
+offset_left = 820.5
+offset_top = 446.0
+offset_right = 820.5
+offset_bottom = 446.0
+camera_rig_path = NodePath("../../Node2/Node")
+customers_path = NodePath("../../Customers")
+word_offset = Vector2(0, 0)
+language_offset = Vector2(0, 0)
+result_offset = Vector2(0, 0)
+center_book = true
+slot_image_pad_x = 2.0
+
+[node name="Serving" type="Control" parent="CameraUI" unique_id=606170247]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("27_serve")
+inventory_path = NodePath("../InventoryUI")
+customers_path = NodePath("../../Customers")
+hud_path = NodePath("../HUD")
+
+[node name="InventoryUI" type="Control" parent="CameraUI" unique_id=40576786]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_inventory")
+
+[node name="BrewStation" type="Control" parent="CameraUI" unique_id=2079650435]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("18_brew")
+camera_rig_path = NodePath("../../Node2/Node")
+inventory_path = NodePath("../InventoryUI")
+cauldron_path = NodePath("../../Ganguo")
+serve_pad_path = NodePath("../../table_item/jitai")
+drink_parent_path = NodePath("../..")
+hud_path = NodePath("../HUD")
+
+[node name="CauldronLabel" type="Label" parent="CameraUI" unique_id=1869732361]
+visible = false
+offset_left = 24.0
+offset_top = 656.0
+offset_right = 700.0
+offset_bottom = 690.0
+theme_override_colors/font_color = Color(1, 0.86, 0.4, 1)
+theme_override_font_sizes/font_size = 18
+text = "CAULDRON  ·  empty  (0/3)"
+
+[node name="Levels" type="Node" parent="CameraUI" unique_id=2097723018]
+script = ExtResource("29_levels")
+customers_path = NodePath("../../Customers")
+hud_path = NodePath("../HUD")
+
+[node name="IngredientPicker" type="Node3D" parent="." unique_id=1832191008]
+script = ExtResource("15_picker")
+container_path = NodePath("table_item")
+cauldron_path = NodePath("Ganguo")
+inventory_path = NodePath("../CameraUI/InventoryUI")
+outline_material = SubResource("ShaderMaterial_outline")
+
+[node name="PixelLayer" type="CanvasLayer" parent="." unique_id=1995158095]
+
+[node name="Pixelate" type="ColorRect" parent="PixelLayer" unique_id=892193341]
+material = SubResource("ShaderMaterial_pixel")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FloorTiler" parent="." unique_id=796518828 instance=ExtResource("22_ryguw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.297429, 0.08012861, 2.2718074)
+grid = Vector2i(22, 19)
+
+[node name="mubei" parent="." unique_id=1251532464 instance=ExtResource("23_d13ii")]
+transform = Transform3D(-5.7917592e-08, 0, -1.325, 0, 1.325, 0, 1.325, 0, -5.7917592e-08, -7.5167456, 0.046462238, 16.452751)
+
+[node name="mubei4" parent="." unique_id=1644013409 instance=ExtResource("23_d13ii")]
+transform = Transform3D(-5.7917592e-08, 0, -1.325, 0, 1.325, 0, 1.325, 0, -5.7917592e-08, -4.6575394, 0.046462238, 14.3558855)
+
+[node name="mubei2" parent="." unique_id=1938690865 instance=ExtResource("23_d13ii")]
+transform = Transform3D(-5.7917592e-08, 0, -1.325, 0, 1.325, 0, 1.325, 0, -5.7917592e-08, -4.7302628, 0.046462238, 16.452751)
+
+[node name="mubei3" parent="." unique_id=198385015 instance=ExtResource("23_d13ii")]
+transform = Transform3D(-5.7917592e-08, 0, -1.325, 0, 1.325, 0, 1.325, 0, -5.7917592e-08, -2.3983245, 0.046462238, 16.452751)
+
+[node name="mubei5" parent="." unique_id=776159397 instance=ExtResource("23_d13ii")]
+transform = Transform3D(-5.7917592e-08, 0, -1.325, 0, 1.325, 0, 1.325, 0, -5.7917592e-08, -0.11525154, 0.046462238, 16.452751)
+
+[node name="mubei6" parent="." unique_id=107959873 instance=ExtResource("23_d13ii")]
+transform = Transform3D(-5.7917592e-08, 0, -1.325, 0, 1.325, 0, 1.325, 0, -5.7917592e-08, -0.11525154, 0.046462238, 14.3558855)
+
+[node name="mubei7" parent="." unique_id=1127528400 instance=ExtResource("23_d13ii")]
+transform = Transform3D(-5.7917592e-08, 0, -1.325, 0, 1.325, 0, 1.325, 0, -5.7917592e-08, 2.6712313, 0.046462238, 16.452751)
+
+[node name="mubei8" parent="." unique_id=1791893837 instance=ExtResource("23_d13ii")]
+transform = Transform3D(-5.7917592e-08, 0, -1.325, 0, 1.325, 0, 1.325, 0, -5.7917592e-08, 5.0031695, 0.046462238, 16.452751)
+
+[node name="StreetLamp2" parent="." unique_id=1587224491 instance=ExtResource("24_1u8w0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6360354, -0.2473017, 9.0305805)
+soft_glow_energy = 0.9
+glow_energy = 2.09
+light_energy = 2.53
+light_range = 8.005
+halo_alpha = 0.0
+
+[node name="StreetLamp3" parent="." unique_id=1767571503 instance=ExtResource("24_1u8w0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.130272, -0.2831769, 9.0305805)
+soft_glow_energy = 0.9
+glow_energy = 2.09
+light_energy = 2.53
+light_range = 8.005
+halo_alpha = 0.0
+
+[node name="Audio" type="Node" parent="." unique_id=1504259782]
+script = ExtResource("28_audio")

@@ -1,0 +1,20 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# 导出的可执行文件 / 安装包
+/build/
+/export/
+*.exe
+*.pck
+*.zip
+
+# 编辑器 / 系统杂项
+*.tmp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 根目录里没用到的参考音频（体积大，不入库）
+*.aac

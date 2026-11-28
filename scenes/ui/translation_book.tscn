@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://dd6ay846j45j"]
+
+[ext_resource type="Script" uid="uid://ohejye0eld37" path="res://scripts/ui/translation_book_ui.gd" id="1_tb"]
+[ext_resource type="Texture2D" uid="uid://dftbdi7i0o05n" path="res://assetes/T_ui/book.png" id="2_15rqk"]
+
+[node name="TranslationBookUI" type="Control" unique_id=228521954]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tb")
+word_offset = null
+language_offset = null
+result_offset = null
+debug_slots = null
+center_book = null
+slot_image_pad_x = null
+
+[node name="Book" type="TextureRect" parent="." unique_id=382093670]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -419.0
+offset_top = -188.0
+offset_right = -1499.0
+offset_bottom = -890.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.0007300095
+scale = Vector2(1.2368531, 1.2395879)
+mouse_filter = 2
+texture = ExtResource("2_15rqk")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="Book" unique_id=1669879452]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 203.0
+offset_right = 357.0
+offset_bottom = 268.0
+color = Color(0.7055968, 0.50638646, 0.33003333, 0.69100004)
+
+[node name="ColorRect2" type="ColorRect" parent="Book" unique_id=1624326732]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 91.0
+offset_right = 350.0
+offset_bottom = 133.0
+scale = Vector2(1.0009532, 0.99993974)
+color = Color(0.7055968, 0.50638646, 0.33003333, 0.80700004)
+
+[node name="WordSlot" type="Control" parent="." unique_id=1688834181]
+anchors_preset = 0
+offset_left = -289.00003
+offset_top = -74.00001
+offset_right = 13.283264
+offset_bottom = -23.733986
+rotation = -0.0007300095
+mouse_filter = 2
+
+[node name="LanguageSlot" type="Control" parent="." unique_id=1771910134]
+anchors_preset = 0
+offset_left = -289.00006
+offset_top = 64.0
+offset_right = 22.993958
+offset_bottom = 142.20953
+rotation = -0.0007300095
+mouse_filter = 2
+
+[node name="QteSlot" type="Control" parent="." unique_id=734336546]
+anchors_preset = 0
+offset_left = 143.99959
+offset_top = -75.58045
+offset_right = 204.43878
+offset_bottom = -15.8362465
+rotation = -0.0007300095
+mouse_filter = 2
+
+[node name="QteSlot2" type="Control" parent="." unique_id=926607803]
+anchors_preset = 0
+offset_left = 248.0
+offset_top = -75.00001
+offset_right = 308.38574
+offset_bottom = -15.3706665
+rotation = -0.0007300095
+mouse_filter = 2
+
+[node name="QteSlot3" type="Control" parent="." unique_id=294033482]
+anchors_preset = 0
+offset_left = 343.0
+offset_top = -76.0
+offset_right = 403.44147
+offset_bottom = -16.00951
+rotation = -0.0007300095
+mouse_filter = 2
+
+[node name="QteSlot4" type="Control" parent="." unique_id=239164766]
+anchors_preset = 0
+offset_left = 438.00006
+offset_top = -75.00001
+offset_right = 498.4031
+offset_bottom = -15.107323
+rotation = -0.0007300095
+mouse_filter = 2
+
+[node name="ResultSlot" type="Control" parent="." unique_id=1801366034]
+anchors_preset = 0
+offset_left = 116.022736
+offset_top = 41.13282
+offset_right = 519.9851
+offset_bottom = 185.14749
+rotation = -0.0007300095
+mouse_filter = 2

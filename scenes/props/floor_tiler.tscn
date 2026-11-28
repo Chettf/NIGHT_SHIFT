@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assetes/model/外景/diban.tscn" id="1_tile"]
+[ext_resource type="Script" path="res://scripts/props/floor_tiler.gd" id="2_tiler"]
+
+[node name="FloorTiler" type="Node3D"]
+script = ExtResource("2_tiler")
+tile_scene = ExtResource("1_tile")
+grid = Vector2i(8, 8)
+cell_size = Vector2(1, 1)
+y_offset = -0.5
+rotate_randomly = false
+jitter = 0.0
+add_collision = false
